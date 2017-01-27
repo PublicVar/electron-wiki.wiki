@@ -80,7 +80,7 @@ app.on('activate', function () {
   }
 })
 
-//Listen to 'show-tools' event from rendered process
+//Listen to 'show-second' event from rendered process
 ipcMain.on('show-second',(event, arg)=>{
   secondWindow.show()
 })
@@ -123,3 +123,17 @@ Let's take a look in our ```mainWindow``` html file and see the button and the c
   </script>
 </html>
 ```
+*Note*: for the example the event code is directly into the html file but it's a better to put the code in a seperate js file and linked in the html files
+
+If you look back to our *app.js* code you notice that we already have the listener in the *Main* process :
+```javascript 
+//app.js
+const ipcMain = electron.ipcMain;
+//...some codes
+//Listen to 'show-second' event from rendered process
+ipcMain.on('show-second',(event, arg)=>{
+  secondWindow.show()//Show the second window
+})
+```
+
+To sum up, the windows (rendered process) can't communicate directly between themselves. They had to pass through the *Main* process.
