@@ -86,3 +86,40 @@ ipcMain.on('show-second',(event, arg)=>{
 })
 
 ```
+
+As you can see, we created 2 windows ```mainWindow``` and ```secondWindow```. The ```secondWindow``` is not visible when the app starts :
+```javascript
+//app.js
+//...some codes
+secondWindow = new BrowserWindow({
+    width: 75,
+    height: 500,
+    show: false
+  })
+//...some codes
+```
+
+We want, when we click on a button in the ```mainWindow``` it displays the ```secondWindow```.
+
+Let's take a look in our ```mainWindow``` html file and see the button and the code that allows us to communicate with the *Main* process.
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Hello World!</title>
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+  </head>
+  <body>
+     <button type="button" click="show()">Show second window</button>
+  </body>
+ 
+  <script>
+    const {ipcRenderer} = require('electron')
+    function show(){
+        ipcRenderer.send('show-second');  //dispatch the event 'show-second' to the main process
+    }
+  </script>
+</html>
+```
