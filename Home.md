@@ -5,6 +5,7 @@ To begin with [Electron](http://electron.atom.io/)
 * [NeDB](https://github.com/PublicVar/electron-wiki/wiki/NeDB) for storing data into user computer.
 * [Electron Typescript](https://github.com/PublicVar/electron-wiki/wiki/Electron-Typescript)
 * [Todo App](https://github.com/PublicVar/electron-wiki/wiki/Todo-App)
+* [Electron livereload](https://github.com/PublicVar/electron-wiki/wiki/Electron-livereload)
 
 # Ressources
 * [Documentation](http://electron.atom.io/docs/)
@@ -12,4 +13,6 @@ To begin with [Electron](http://electron.atom.io/)
 * [electron-packager](https://github.com/electron-userland/electron-packager) Build a desktop app
 * [Nedb documentation](https://github.com/louischatriot/nedb) store data in user desktop
 * [Photon](http://photonkit.com/) toolkit for building beautiful apps
+* [Electron-connect](https://www.npmjs.com/package/electron-connect)
 * [Useful ressources](https://github.com/sindresorhus/awesome-electron)
+
