@@ -17,4 +17,72 @@ This is the reason why we have to go through the Main process to dispatch the me
 
 To do that we use ipcMain and ipcRenderer. it's 2 objects instances of [EventEmitter](https://nodejs.org/api/events.html#events_class_eventemitter). As you can guess, we will use some events and listeners.
 
-To dispatch an event from a window to the main process or to listen some events coming from the *Main* process, we use *ipcRenderer*
+To dispatch an event from a window to the main process or to listen some events coming from the *Main* process, we use *ipcRenderer*. 
+And from the *Main* process to listen or to dispatch event to rendered windows we use *ipcMain*. 
+
+## Example
+
+Let's create an app with 2 windows. our app.js (electron entry point) look like this:
+```javacript
+//app.js
+const electron = require('electron')
+const app = electron.app
+const BrowserWindow = electron.BrowserWindow
+const ipcMain = electron.ipcMain;
+const path = require('path')
+const url = require('url')
+
+let mainWindow
+let secondWindow
+
+function createWindow () {
+  // Create 1st window
+  mainWindow = new BrowserWindow({width: 800, height: 600})
+
+  mainWindow.loadURL(url.format({
+    pathname: path.join(__dirname, 'mainWindow.html'),
+    protocol: 'file:',
+    slashes: true
+  }))
+
+  mainWindow.webContents.openDevTools()
+
+  mainWindow.on('closed', function () {
+    mainWindow = null
+  })
+  
+  //Create 2nd window
+  secondWindow = new BrowserWindow({
+    width: 75,
+    height: 500,
+    show: false
+  })
+  secondWindow.setAlwaysOnTop(true)
+
+  secondWindow.loadURL(url.format({
+    pathname: path.join(__dirname, 'second.html'),
+    protocol: 'file:',
+    slashes: true
+  }))
+
+}
+app.on('ready', createWindow)
+
+app.on('window-all-closed', function () {
+  if (process.platform !== 'darwin') {
+    app.quit()
+  }
+})
+
+app.on('activate', function () {
+  if (mainWindow === null) {
+    createWindow()
+  }
+})
+
+//Listen to 'show-tools' event from rendered process
+ipcMain.on('show-second',(event, arg)=>{
+  secondWindow.show()
+})
+
+```
