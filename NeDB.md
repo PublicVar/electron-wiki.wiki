@@ -22,7 +22,8 @@ import * as Datastore from 'nedb';
 ```
 
 ## API
-[Documentation](https://github.com/louischatriot/nedb). The next sections are sample of code for different actions. For more explanations about how it works and why, I strongly recommand youto click on the *learn more* link.
+[Documentation](https://github.com/louischatriot/nedb). 
+The next sections are samples of code for different actions. For more explanations about how it works and why, I strongly recommend you to click on the *learn more* link.
 
 ### Creating/loading a database
 
