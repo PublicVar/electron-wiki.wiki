@@ -3,6 +3,7 @@
 To begin with [Electron](http://electron.atom.io/)
 
 * [NeDB](https://github.com/PublicVar/electron-wiki/wiki/NeDB) for storing data into user computer.
+* [Electron typings for angular2](https://github.com/PublicVar/electron-wiki/wiki/Electron-typings)
 
 # Ressources
 * [Documentation](http://electron.atom.io/docs/)
