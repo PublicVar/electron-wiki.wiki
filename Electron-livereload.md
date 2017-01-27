@@ -1,4 +1,13 @@
-To have the livereload with electron you can use Gulp and the package [electron-connect](https://www.npmjs.com/package/electron-connect)  
+To have the livereload with electron you can use [Gulp](http://gulpjs.com/) and the package *[electron-connect](https://www.npmjs.com/package/electron-connect)*
+
+
+Install [Gulp](http://gulpjs.com/)(follow the instructions on their [website](http://gulpjs.com/)).
+
+Then install the *electron-connect* package : 
+```
+npm install electron-connect --save-dev
+```
+
 ```javascript
 'use strict';
 
