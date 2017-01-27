@@ -23,7 +23,7 @@ And from the *Main* process to listen or to dispatch event to rendered windows w
 ## Example
 
 Let's create an app with 2 windows. our app.js (electron entry point) look like this:
-```javacript
+```javascript
 //app.js
 const electron = require('electron')
 const app = electron.app
