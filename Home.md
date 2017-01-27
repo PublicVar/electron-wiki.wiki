@@ -12,4 +12,4 @@ To begin with [Electron](http://electron.atom.io/)
 * [electron-packager](https://github.com/electron-userland/electron-packager) Build a desktop app
 * [Nedb documentation](https://github.com/louischatriot/nedb) store data in user desktop
 * [Photon](http://photonkit.com/) toolkit for building beautiful apps
-* [Usefull ressources](https://github.com/sindresorhus/awesome-electron)
+* [Useful ressources](https://github.com/sindresorhus/awesome-electron)
