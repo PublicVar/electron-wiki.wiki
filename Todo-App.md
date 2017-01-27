@@ -102,3 +102,6 @@ And we can try our electron app :
 ```
 electron .
 ```
+
+# To go further
+You can save the user's *todos* in order to get them back when he close de app. To do that you can use [NeDB](https://github.com/PublicVar/electron-wiki/wiki/NeDB)
