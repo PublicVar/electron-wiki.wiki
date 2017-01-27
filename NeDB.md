@@ -108,3 +108,19 @@ db.update({ planet: 'Jupiter' }, { planet: 'Pluton'}, {}, function (err, numRepl
 });
 ```
 [learn more](https://github.com/louischatriot/nedb#updating-documents)
+
+### Removing documents
+```
+// Let's use the same example collection as in the "finding document" part
+// { _id: 'id1', planet: 'Mars', system: 'solar', inhabited: false }
+// { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true }
+// { _id: 'id3', planet: 'Jupiter', system: 'solar', inhabited: false }
+// { _id: 'id4', planet: 'Omicron Persia 8', system: 'futurama', inhabited: true }
+
+// Remove one document from the collection
+// options set to {} since the default for multi is false
+db.remove({ _id: 'id2' }, {}, function (err, numRemoved) {
+  // numRemoved = 1
+});
+```
+[learn more](https://github.com/louischatriot/nedb#removing-documents)
