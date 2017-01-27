@@ -9,7 +9,7 @@ First you need to install Electron into you directory.
 ```
 npm install --save-dev electron
 ```
-Edit you package.json to add the main electron entrypoint: 
+Edit you package.json to add the main electron entry point: 
 ```
 {
     //...some entries
@@ -17,7 +17,7 @@ Edit you package.json to add the main electron entrypoint:
     //...some other entries
 }
 ```
-Create the entrypoint, *main.js*, at the root of you app directory
+Create the entry point, *main.js*, at the root of you app directory
 ```javascript
 const electron = require('electron')
 // Module to control application life.
@@ -92,11 +92,11 @@ This code is extracted from the documentation for creating a basic electron app.
 //...some codes
 ```
 
-You noticed that we try to load a file that is in a *dist* directory but it's not exist yet. To create it we will need to build our angular2 app: 
+You noticed that we try to load a file that is in a *dist* directory, but it's not exist yet. To create it, we will need to build our angular2 app: 
 ```
 ng build
 ```
-**Note**: If you need to build everytime you edit your app (useful in dev mode) you can use the *--watch** option. With this, when you will edit a file it will launch a build task : ```ng build --watch=true```
+**Note**: If you need to build every time you edit your app (useful in dev mode) you can use the *--watch** option. With this, when you will edit a file it will launch a build task : ```ng build --watch=true```
 
 And we can try our electron app : 
 ```
@@ -104,4 +104,4 @@ electron .
 ```
 
 # To go further
-You can save the user's *todos* in order to get them back when he close de app. To do that you can use [NeDB](https://github.com/PublicVar/electron-wiki/wiki/NeDB)
+You can save the user's *todos* in order to get them back when he closes de app. To do that you can use [NeDB](https://github.com/PublicVar/electron-wiki/wiki/NeDB)
