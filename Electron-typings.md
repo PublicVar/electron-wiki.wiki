@@ -1,4 +1,4 @@
-Adding electron typings for angular2 : 
+Adding electron typings for typescript: 
 
 ```
 # Install Typings CLI utility.
