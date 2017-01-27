@@ -1,6 +1,6 @@
 It's easier to create single window app using angular, react, etc. You don't need to worry about communicating with different windows, processes, etc.
 
-But let's try to create an app with several windows.
+But, let's try to create an app with several windows.
 
 # Main and Renderer 
 Before starting we have to understand 2 concepts *Main* process and *Renderer* process.
@@ -11,7 +11,7 @@ Electron has 2 types of processes.
 It's the *Main* process that created the renderer process 
 
 # ipcMain and ipcRenderer
-The different windows (rendered processes) can't communicate directly between them. Indeed, a window can't have the instance of the futur created window. 
+The different windows (rendered processes) can't communicate directly between themselves. Indeed, a window can't have the instance of the future created window. 
 
 This is the reason why we have to go through the Main process to dispatch the messages.
 
@@ -123,13 +123,15 @@ Let's take a look in our ```mainWindow``` html file and see the button and the c
   </script>
 </html>
 ```
-*Note*: for the example the event code is directly into the html file but it's a better to put the code in a seperate js file and linked in the html files
+*Note*: for the example the event code is directly into the html file but it's better to put the code in a seperate js file and linked in the html files
 
-If you look back to our *app.js* code you notice that we already have the listener in the *Main* process :
+If you look back to our *app.js* code you will notice that we already have the listener in the *Main* process:
 ```javascript 
 //app.js
 const ipcMain = electron.ipcMain;
+
 //...some codes
+
 //Listen to 'show-second' event from rendered process
 ipcMain.on('show-second',(event, arg)=>{
   secondWindow.show()//Show the second window
@@ -137,3 +139,11 @@ ipcMain.on('show-second',(event, arg)=>{
 ```
 
 To sum up, the windows (rendered process) can't communicate directly between themselves. They had to pass through the *Main* process.
+
+# To go further 
+
+Build a mini drawing app (HTML, CSS, javascript) with 2 different windows:
+* One for the main drawing area
+* Another one for the toolbox (color selector of the pencil, size selector, etc.)
+
+If you don't know where to start, you can take a look at this tutorial [CREATE A DRAWING APP WITH HTML5 CANVAS AND JAVASCRIPT](http://www.williammalone.com/articles/create-html5-canvas-javascript-drawing-app/)
