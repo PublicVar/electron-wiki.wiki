@@ -17,7 +17,7 @@ You need to tell SystemJS where to find nedb. To do that, add the following line
 **Note Angular2**:
 
 To use the Datastore into Angular2 you need to import it:
-```
+```javascript
 import * as Datastore from 'nedb';
 ```
 
@@ -26,7 +26,7 @@ import * as Datastore from 'nedb';
 
 ### Creating/loading a database
 
-```
+```javascript
 var Datastore = require('nedb')
   , db = new Datastore({ filename: 'path/to/datafile', autoload: true });
 ```
@@ -35,7 +35,7 @@ var Datastore = require('nedb')
 ### Insert documents
 
 Insert a simple document:
-```
+```javascript
 var doc = { hello: 'world'
                , n: 5
                , today: new Date()
@@ -52,7 +52,7 @@ db.insert(doc, function (err, newDoc) {   // Callback is optional
 });
 ```
 Insert several documents:
-```
+```javascript
 db.insert([{ a: 5 }, { a: 42 }], function (err, newDocs) {
   // Two documents were inserted in the database
   // newDocs is an array with these documents, augmented with their _id
@@ -61,7 +61,7 @@ db.insert([{ a: 5 }, { a: 42 }], function (err, newDocs) {
 [learn more](https://github.com/louischatriot/nedb#inserting-documents)
 
 ### Finding documents
-```
+```javascript
 // Let's say our datastore contains the following collection
 // { _id: 'id1', planet: 'Mars', system: 'solar', inhabited: false, satellites: ['Phobos', 'Deimos'] }
 // { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true, humans: { genders: 2, eyes: true } }
@@ -78,7 +78,7 @@ db.find({ system: 'solar' }, function (err, docs) {
 [learn more](https://github.com/louischatriot/nedb#finding-documents)
 
 ### Counting documents
-```
+```javascript
 // Count all planets in the solar system
 db.count({ system: 'solar' }, function (err, count) {
   // count equals to 3
@@ -92,7 +92,7 @@ db.count({}, function (err, count) {
 [learn more](https://github.com/louischatriot/nedb#counting-documents)
 
 ### Updating documents
-```
+```javascript
 // Let's use the same example collection as in the "finding document" part
 // { _id: 'id1', planet: 'Mars', system: 'solar', inhabited: false }
 // { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true }
@@ -110,7 +110,7 @@ db.update({ planet: 'Jupiter' }, { planet: 'Pluton'}, {}, function (err, numRepl
 [learn more](https://github.com/louischatriot/nedb#updating-documents)
 
 ### Removing documents
-```
+```javascript
 // Let's use the same example collection as in the "finding document" part
 // { _id: 'id1', planet: 'Mars', system: 'solar', inhabited: false }
 // { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true }
