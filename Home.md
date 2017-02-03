@@ -14,5 +14,7 @@ To begin with [Electron](http://electron.atom.io/)
 * [Nedb documentation](https://github.com/louischatriot/nedb) store data in user desktop
 * [Photon](http://photonkit.com/) toolkit for building beautiful apps
 * [Electron-connect](https://www.npmjs.com/package/electron-connect)
+* [Create a context menu](http://electron.atom.io/docs/api/menu/#render-process)
+* [Create an application menu](http://electron.atom.io/docs/api/menu/#main-process)
 * [Useful ressources](https://github.com/sindresorhus/awesome-electron)
 
