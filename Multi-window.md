@@ -112,7 +112,7 @@ Let's take a look in our ```mainWindow``` html file and see the button and the c
     <link rel="stylesheet" type="text/css" href="css/main.css">
   </head>
   <body>
-     <button type="button" click="show()">Show second window</button>
+     <button type="button" onclick="show()">Show second window</button>
   </body>
  
   <script>
