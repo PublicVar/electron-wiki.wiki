@@ -138,6 +138,17 @@ ipcMain.on('show-second',(event, arg)=>{
 })
 ```
 
+# To dispatch event from main process to a Renderer process 
+
+You have to do something a little bit different. You have to send the event throught the ```webContents``` of the renderer process : 
+
+```
+//Sending a changing color event from the main process to the secondWidow
+ipcMain.on('color',(event, color)=>{
+  secondWindow.webContents.send('newColor',color)
+})
+```
+
 To sum up, the windows (rendered process) can't communicate directly between themselves. They had to pass through the *Main* process.
 
 # To go further 
